@@ -29,7 +29,7 @@ package code; they keep a thin wrapper and move to the new version with
 
 ## Commands
 
-Node 22.17 (`.nvmrc`).
+Node 22.24 (`.nvmrc`).
 
 | Command                 | Does                                                                                |
 | ----------------------- | ----------------------------------------------------------------------------------- |

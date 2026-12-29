@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@angular/build": "^20.3.42",
-    "@angular/cli": "^20.3.42",
+    "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^20.3.34",
     "@types/jasmine": "~5.1.0",
     "angular-eslint": "20.7.0",
@@ -55,8 +55,6 @@
       "vite": "7.3.8",
       "beasties": "0.5.7"
     },
-    "semver@^7.0.0": "7.8.6",
-    "glob@^13.0.0": "14.0.6",
-    "minimatch@^10.0.0": "11.0.30"
+    "semver@^7.0.0": "7.8.6"
   }
 }
