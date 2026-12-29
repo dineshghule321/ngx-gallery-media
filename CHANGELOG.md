@@ -2,6 +2,13 @@
 
 All notable changes to `ngx-gallery-media`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Fix: the message of a video or picture that cannot be shown is readable. The arrows no longer cover it on a narrow
+  screen, and its colour follows the page's light or dark theme (`--ngm-muted` now falls back to
+  `--bs-secondary-color`, then `#5c636a`).
+- Fix: the preview showed two messages on top of each other for a video that cannot be played. It now shows one.
+
 ## 1.2.1 (2026-11-01)
 
 - Fix: a video whose file has no URL (the resolver gave none, for example a format the app knows the browser cannot

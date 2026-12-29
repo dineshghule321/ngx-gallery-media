@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import {
+  ApplicationRef,
+  ChangeDetectionStrategy,
+  Component,
+  provideZonelessChangeDetection,
+  signal,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgmGalleryComponent } from './gallery.component';
 import { resolveLabels } from './helpers';
@@ -9,6 +15,39 @@ import { NgmUrlStore } from './url-store';
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const items = (n: number): NgmGalleryItem[] =>
   Array.from({ length: n }, (_, i) => ({ small: PIXEL, medium: PIXEL, big: PIXEL, label: `Item ${i + 1}` }));
+
+/** The colour as red, green, blue and alpha, as the browser paints it. */
+function rgba(color: string): number[] {
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = Array.from(ctx.getImageData(0, 0, 1, 1).data);
+  return [r, g, b, a / 255];
+}
+
+/** WCAG contrast ratio of a text colour on an opaque background. */
+function contrast(text: string, background: string): number {
+  const back = rgba(background);
+  const front = rgba(text);
+  const luminance = (c: number[]) =>
+    [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+      const v = c[i] / 255;
+      return sum + weight * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    }, 0);
+  const painted = back.map((v, i) => front[i] * front[3] + v * (1 - front[3]));
+  const [low, high] = [luminance(painted), luminance(back)].sort((a, b) => a - b);
+  return (high + 0.05) / (low + 0.05);
+}
+
+/** Whether a line of the element's text lies under one of the buttons. */
+function covered(text: Element, buttons: Iterable<Element>): boolean {
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const boxes = Array.from(buttons, (b) => b.getBoundingClientRect());
+  return Array.from(range.getClientRects()).some((t) =>
+    boxes.some((b) => b.left < t.right && b.right > t.left && b.top < t.bottom && b.bottom > t.top),
+  );
+}
 
 @Component({
   imports: [NgmGalleryComponent],
@@ -228,6 +267,40 @@ describe('NgmGalleryComponent', () => {
     expect(stage().querySelector('.play')).not.toBeNull();
   });
 
+  describe('message of a video that cannot be played', () => {
+    const stage = () => el().querySelector('ngm-gallery-image') as HTMLElement;
+    const message = () => stage().querySelector('.slide.active .state p') as HTMLElement;
+
+    beforeEach(async () => {
+      host.images.set([{ id: 'avi', type: 'video', label: 'Old format' }, ...items(1)]);
+      host.resolver.set((item) => Promise.resolve(item.id === 'avi' ? '' : PIXEL));
+      el().style.width = '309px';
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    });
+
+    it('is not covered by the arrows on a phone', () => {
+      expect(stage().querySelectorAll('.arrow').length).toBe(2);
+      expect(covered(message(), stage().querySelectorAll('.arrow'))).toBeFalse();
+    });
+
+    // The colours of Bootstrap 5.3, and a page without Bootstrap.
+    const themes: [string, string, string][] = [
+      ['the light theme', '#f8f9fa', 'rgba(33, 37, 41, 0.75)'],
+      ['the dark theme', '#2b3035', 'rgba(222, 226, 230, 0.75)'],
+      ['a page without Bootstrap', '', ''],
+    ];
+    for (const [name, background, text] of themes) {
+      it(`is readable in ${name} (contrast 4.5 or more)`, () => {
+        el().style.setProperty('--bs-tertiary-bg', background);
+        el().style.setProperty('--bs-secondary-color', text);
+        const ratio = contrast(getComputedStyle(message()).color, getComputedStyle(stage()).backgroundColor);
+        expect(ratio).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  });
+
   it('shows a counter, a preview button, bullets and the caption when asked', () => {
     host.images.set([{ ...items(1)[0], description: '<b>Spindle</b>' }, ...items(2)]);
     host.options.set({ imageCounter: true, imagePreviewButton: true, imageBullets: true, imageDescription: true });
@@ -329,6 +402,28 @@ describe('NgmGalleryPreviewComponent through the service', () => {
     expect(document.activeElement).toBe(opener);
     expect(document.body.style.overflow).toBe('');
     opener.remove();
+  });
+
+  it('shows one message for a video that cannot be played, not covered by the arrows', async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    const ref = TestBed.inject(NgmGalleryPreviewService).open([{ id: 'avi', type: 'video' }, ...items(1)], {
+      options: { previewKeyboardNavigation: true },
+      resolver: (item) => Promise.resolve(item.id === 'avi' ? '' : PIXEL),
+    });
+    const node = document.querySelector('ngm-gallery-preview') as HTMLElement;
+    node.style.width = '375px';
+    await TestBed.inject(ApplicationRef).whenStable();
+    const messages = Array.from(node.querySelectorAll('.stage p'));
+    expect(messages.map((p) => p.textContent)).toEqual([resolveLabels(null).cannotPlay]);
+    expect(node.querySelectorAll('.arrow').length).toBe(2);
+    expect(covered(messages[0], node.querySelectorAll('.arrow'))).toBeFalse();
+    // The next picture shows without the message.
+    node.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(node.querySelector('.stage p')).toBeNull();
+    expect(node.querySelector('.frame img')).not.toBeNull();
+    ref.close();
+    await ref.closed;
   });
 
   it('downloads through the handler', async () => {
