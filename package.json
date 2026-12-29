@@ -48,6 +48,12 @@
     "ng-packagr": "^20.3.0",
     "prettier": "^3.9.9",
     "typescript": "~5.9.2",
-    "typescript-eslint": "8.46.4"
+    "typescript-eslint": "8.79.0"
+  },
+  "overrides": {
+    "@angular/build": {
+      "vite": "7.3.8"
+    },
+    "semver@^7.0.0": "7.8.6"
   }
 }
