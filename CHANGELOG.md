@@ -2,7 +2,7 @@
 
 All notable changes to `ngx-gallery-media`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.2.2 (2026-12-29)
 
 - Fix: the message of a video or picture that cannot be shown is readable. The arrows no longer cover it on a narrow
   screen, and its colour follows the page's light or dark theme (`--ngm-muted` now falls back to
