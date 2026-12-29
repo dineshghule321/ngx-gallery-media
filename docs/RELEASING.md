@@ -18,7 +18,7 @@ GitHub Actions with **npm trusted publishing**: npm checks that the publish come
 
 1. **npm account**: sign in at https://www.npmjs.com with the account that will own the package. Account >
    Two-Factor Authentication: on (authenticator app or security key).
-2. **Node 22.24** on your computer (`node -v`). In the repository: `npm ci`.
+2. **Node 26.15** on your computer (`node -v`). In the repository: `npm ci`.
 3. **GitHub repository**: on github.com create a **private** repository named `ngx-gallery-media`, empty (no
    README, no licence, no .gitignore). Then push:
 

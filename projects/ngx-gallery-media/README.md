@@ -1,6 +1,6 @@
 # ngx-gallery-media
 
-Picture and video gallery for Angular 20 and 21: a stage, thumbnails and a full-window preview. It takes the options
+Picture and video gallery for Angular 22: a stage, thumbnails and a full-window preview. It takes the options
 and defaults of [ngx-gallery](https://github.com/lukasz-galka/ngx-gallery), so its examples carry over, and adds
 videos, signed URLs, translations, a preview service and theming through CSS variables.
 

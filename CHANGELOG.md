@@ -2,6 +2,13 @@
 
 All notable changes to `ngx-gallery-media`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Breaking:** Angular 22.3 or later is required. The `@angular/core` and `@angular/common` peer range is now `^22.3.0`;
+  Angular 20 and 21 are no longer supported (stay on 1.2.2 for those). Components, options, labels, events and CSS
+  variables are unchanged, so an application on Angular 22.3 only updates the version.
+- The package is built with Angular 22.3.4 and TypeScript 6.0.
+
 ## 1.2.2 (2026-12-29)
 
 - Fix: the message of a video or picture that cannot be shown is readable. The arrows no longer cover it on a narrow
