@@ -577,7 +577,7 @@ it takes the app's primary colour, radius and light or dark colours without any 
 | `--ngm-preview-color`     | `#fff`                                | Preview text and icons                |
 | `--ngm-preview-z`         | `10000`                               | Preview stacking order                |
 | `--ngm-duration`          | `0.45s`                               | Animations                            |
-| `--ngm-muted`             | `#6c757d`                             | Error and loading states              |
+| `--ngm-muted`             | `--bs-secondary-color`, `#5c636a`     | Error and loading states              |
 
 Examples:
 

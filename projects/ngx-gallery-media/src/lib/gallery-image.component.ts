@@ -69,6 +69,9 @@ const LEAVE_FALLBACK_MS = 2000;
     .slide.active {
       z-index: 1;
     }
+    .slide ngm-media {
+      --_state-inset: 3.5rem;
+    }
     /*
      * Keyframe names stay literal in animation-name: Angular scopes @keyframes of a component and rewrites only the
      * names it finds in animation declarations, never inside a CSS variable (the 1.1.0 'var(--ngm-in)' ran nothing).

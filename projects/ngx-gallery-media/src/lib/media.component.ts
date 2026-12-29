@@ -62,9 +62,10 @@ import { NgmUrlStore } from './url-store';
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.5rem;
+      /* --_state-inset: internal, the room a parent keeps free for its arrows. */
+      padding: 0.5rem var(--_state-inset, 0.5rem);
       text-align: center;
-      color: var(--ngm-muted, #6c757d);
+      color: var(--ngm-muted, var(--bs-secondary-color, #5c636a));
       font-size: var(--ngm-state-size, 1.75rem);
     }
     .state p {

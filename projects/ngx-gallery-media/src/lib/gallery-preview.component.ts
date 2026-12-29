@@ -192,7 +192,7 @@ const FOCUSABLE = 'button:not([disabled]), [href], video[controls], [tabindex]:n
       justify-content: center;
       gap: 0.75rem;
       text-align: center;
-      padding: 1rem;
+      padding: 1rem 3.5rem;
     }
     .unplayable p {
       margin: 0;
@@ -266,6 +266,9 @@ const FOCUSABLE = 'button:not([disabled]), [href], video[controls], [tabindex]:n
       }
       .frame {
         inset: 0.25rem;
+      }
+      .frame ngm-media {
+        --_state-inset: 3.25rem;
       }
       .arrow {
         width: 2.25rem;
@@ -374,32 +377,6 @@ const FOCUSABLE = 'button:not([disabled]), [href], video[controls], [tabindex]:n
       (pointercancel)="pointer = null"
     >
       @if (c) {
-        @for (shown of [c]; track index()) {
-          <div
-            class="frame"
-            [class.enter]="options().previewAnimation"
-            [class.zoomed]="zoom() > 1"
-            [class.dragging]="dragging()"
-          >
-            <ngm-media
-              [item]="shown"
-              size="big"
-              fit="contain"
-              [protect]="options().protectMedia"
-              [playing]="video(shown)"
-              [muted]="options().videoMuted"
-              [loop]="options().videoLoop"
-              [spinnerIcon]="options().spinnerIcon"
-              [showErrorText]="true"
-              [errorText]="labels().loadFailed"
-              [transform]="video(shown) ? null : transform()"
-              [transition]="dragging() ? 'none' : 'transform 0.2s ease'"
-              (failure)="failed.set(video(shown))"
-              (playState)="videoRunning.set($event)"
-              (videoEnded)="videoRunning.set(false)"
-            />
-          </div>
-        }
         @if (failed()) {
           <div class="unplayable" role="alert">
             <ngm-icon name="broken" />
@@ -410,6 +387,33 @@ const FOCUSABLE = 'button:not([disabled]), [href], video[controls], [tabindex]:n
               </button>
             }
           </div>
+        } @else {
+          @for (shown of [c]; track index()) {
+            <div
+              class="frame"
+              [class.enter]="options().previewAnimation"
+              [class.zoomed]="zoom() > 1"
+              [class.dragging]="dragging()"
+            >
+              <ngm-media
+                [item]="shown"
+                size="big"
+                fit="contain"
+                [protect]="options().protectMedia"
+                [playing]="video(shown)"
+                [muted]="options().videoMuted"
+                [loop]="options().videoLoop"
+                [spinnerIcon]="options().spinnerIcon"
+                [showErrorText]="true"
+                [errorText]="labels().loadFailed"
+                [transform]="video(shown) ? null : transform()"
+                [transition]="dragging() ? 'none' : 'transform 0.2s ease'"
+                (failure)="failed.set(video(shown))"
+                (playState)="videoRunning.set($event)"
+                (videoEnded)="videoRunning.set(false)"
+              />
+            </div>
+          }
         }
       }
       @if (options().previewArrows && items().length > 1) {
