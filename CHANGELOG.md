@@ -2,7 +2,7 @@
 
 All notable changes to `ngx-gallery-media`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 2.0.0 (2026-12-31)
 
 - **Breaking:** Angular 22.3 or later is required. The `@angular/core` and `@angular/common` peer range is now `^22.3.0`;
   Angular 20 and 21 are no longer supported (stay on 1.2.2 for those). Components, options, labels, events and CSS
