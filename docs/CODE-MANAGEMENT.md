@@ -71,6 +71,10 @@ supports (22.3), so the compiled code runs on every version in the range.
 headless Chromium) + library build (ng-packagr, partial compilation) + demo production build. The library tests run
 without Zone.js, so the package works in zoneless apps as well.
 
+The library tests have a coverage floor (`projects/ngx-gallery-media/karma.conf.js`): raise it when coverage grows,
+never lower it. On GitHub two more jobs of `ci.yml` scan for security problems: Semgrep on the code and gitleaks on the
+whole Git history. Actions are pinned to a commit, with the version in a comment.
+
 ## Later
 
 - Other generic UI parts (rich text view, multi-select, file uploader) can follow the same road once they hold no

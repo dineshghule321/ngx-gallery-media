@@ -28,7 +28,10 @@ module.exports = function (config) {
       reporters: [
         { type: 'html' },
         { type: 'text-summary' }
-      ]
+      ],
+      // Coverage floor, checked by npm run test:ci: measured 77.7 / 61.1 / 84.3 / 82.3 on 2027-01-01.
+      // Raise it when coverage grows, never lower it.
+      check: { global: { statements: 77, branches: 60, functions: 83, lines: 81 } }
     },
     reporters: ['progress', 'kjhtml'],
     browsers: ['Chrome'],
